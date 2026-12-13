@@ -15,7 +15,7 @@ export interface StackGroup {
 export const profile = {
   greeting: 'Raymond here!',
   role: 'Full-stack developer in Puerto Rico.',
-  intro: 'I build web and mobile apps, from the database to the screen people tap on.',
+  intro: 'I build web and mobile apps, always learning and taking every opportunity to grow.',
   about: [
     'I’m Raymond, also known online as Legoncio. I enjoy working across the whole product: modeling the data, writing the API and putting together the interface.',
     'Most of what I make runs on TypeScript and React or on .NET, and I’m comfortable setting up the Linux server it lives on.',
