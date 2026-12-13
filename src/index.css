@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/lilex';
+
+@theme {
+  --font-sans: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Only the big greeting at the top. */
+  --font-greeting: 'Lilex Variable', ui-monospace, monospace;
+  --text-greeting: clamp(2.25rem, 11.4vw, 11rem);
+
+  --color-ground: #0e0c13;
+  --color-surface: #19161f;
+  --color-line: #3a3446;
+  --color-ink: #f5f2fa;
+  --color-muted: #b3acc0;
+
+  /* Purple for buttons and fills, with white text on top. */
+  --color-accent: #7438de;
+  /* Lighter tint of it for headings and links on the dark backgrounds. */
+  --color-accent-soft: #a985ff;
+  /* Palest tint, for small text sitting on purple or on the glass navbar. */
+  --color-accent-pale: #d3c0ff;
+
+  --animate-orbit: orbit 90s linear infinite;
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight text-balance text-accent-soft;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-current;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+}
+
+/*
+ * As wide as the lettering of "Raymond here!", from the R to the exclamation mark.
+ * The ratios are measured from the Lilex letters: adjust them if that text or font changes.
+ */
+@utility greeting-width {
+  position: relative;
+  left: calc(var(--text-greeting) * -0.045);
+  width: calc(var(--text-greeting) * 7.23);
+}
+
+/* Liquid glass: a clear, untinted pane. Light only catches two opposite corners of the rim. */
+@utility glass {
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6) brightness(0.55);
+  backdrop-filter: blur(12px) saturate(1.6) brightness(0.55);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgb(255 255 255 / 0.4),
+    inset -1px -1px 0.5px -0.5px rgb(255 255 255 / 0.18);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Adds the bent rim from GlassFilter. Less blur, so the bending stays visible. */
+@utility glass-refract {
+  @media (prefers-reduced-transparency: no-preference) {
+    backdrop-filter: url('#nav-glass') blur(2.5px) saturate(1.6) brightness(0.55);
+  }
+}
